@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Pemantauan Kompos IoT</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>🌱 Sistem Pemantauan Kompos IoT</h1>
+        <p>Monitoring Real-Time untuk Optimasi Dekomposisi Organik</p>
+      </header>
+
+      <div class="status-bar">
+        <div class="status-item">
+          <div class="status-dot"></div>
+          <span><strong>Status:</strong> Online</span>
+        </div>
+        <div class="status-item">
+          <strong>Terakhir Update:</strong> <span id="lastUpdate">-</span>
+        </div>
+        <div class="status-item"><strong>Interval:</strong> 5 detik</div>
+      </div>
+
+      <!-- CARD SENSOR -->
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon temp-icon">🌡️</div>
+            <div class="card-title">Suhu Udara</div>
+          </div>
+          <div class="card-value" id="suhuValue">--</div>
+          <div class="card-unit">°C</div>
+          <div class="card-status status-optimal" id="suhuStatus">
+            Memuat...
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon gas-icon">💨</div>
+            <div class="card-title">Gas</div>
+          </div>
+          <div class="card-value" id="gasValue">--</div>
+          <div class="card-unit">PPM</div>
+          <div class="card-status status-optimal" id="gasStatus">Memuat...</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon humid-icon">💧</div>
+            <div class="card-title">Kelembapan</div>
+          </div>
+          <div class="card-value" id="humidValue">--</div>
+          <div class="card-unit">%</div>
+          <div class="card-status status-optimal" id="humidStatus">
+            Memuat...
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon compost-icon">♨️</div>
+            <div class="card-title">Suhu Kompos</div>
+          </div>
+          <div class="card-value" id="komposValue">--</div>
+          <div class="card-unit">°C</div>
+          <div class="card-status status-optimal" id="komposStatus">
+            Memuat...
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERT PANEL -->
+      <div class="alert-panel">
+        <div class="alert-title">🚨 Sistem Peringatan (LED & Buzzer)</div>
+
+        <div class="control-grid">
+          <!-- LED STATUS -->
+          <div class="control-card">
+            <div class="control-header">
+              <div class="control-name">💡 LED Status</div>
+              <div class="led-indicator led-green" id="ledStatus"></div>
+            </div>
+            <span class="status-badge badge-success" id="ledStatusText">
+              Kondisi Normal
+            </span>
+          </div>
+
+          <!-- BUZZER -->
+          <div class="control-card">
+            <div class="control-header">
+              <div class="control-name">🔔 Buzzer</div>
+              <div class="buzzer-wave" id="buzzerIcon" style="display: none">
+                📢
+              </div>
+            </div>
+            <span class="status-badge badge-inactive" id="buzzerStatus">
+              Tidak Aktif
+            </span>
+          </div>
+        </div>
+
+        <div class="alert-message" id="alertMessage">
+          <strong>⚠️ Tindakan:</strong> <span id="alertText"></span>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <div class="chart-title">📊 Grafik Monitoring Real-Time</div>
+        <canvas id="monitoringChart"></canvas>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
